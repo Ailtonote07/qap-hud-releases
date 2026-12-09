@@ -85,7 +85,7 @@ footer a{color:var(--mu)}
   <h1>Todas as suas lives <span>num chat só.</span></h1>
   <p class="lead">Junte o chat do TikTok, Twitch, YouTube e Kick em um lugar, com alertas, ranking de curtidas com foto e overlays prontos para o OBS. Feito para quem faz live.</p>
   <div class="btns">
-   <a class="btn b1" id="baixar" href="https://github.com/Ailtonote07/qap-hud-releases/releases/download/v1.18.13/QAP-Live-Setup-1.18.13.exe">⬇ Baixar para Windows</a>
+   <a class="btn b1" id="baixar" href="https://github.com/Ailtonote07/qap-hud-releases/releases/latest">⬇ Baixar para Windows</a>
    <a class="btn b2" id="comprar" href="#planos">Ver planos</a>
   </div>
   <p class="note">Para Windows 10 e 11. Ao abrir, o teste começa sozinho.</p>
@@ -159,11 +159,25 @@ footer a{color:var(--mu)}
 
 <div class="cta"><div class="w">
  <h2>Teste agora. <span>É grátis.</span></h2>
- <div class="btns"><a class="btn b1" id="baixar2" href="https://github.com/Ailtonote07/qap-hud-releases/releases/download/v1.18.13/QAP-Live-Setup-1.18.13.exe">⬇ Baixar para Windows</a><a class="btn b2" href="#planos">Ver planos</a></div>
+ <div class="btns"><a class="btn b1" id="baixar2" href="https://github.com/Ailtonote07/qap-hud-releases/releases/latest">⬇ Baixar para Windows</a><a class="btn b2" href="#planos">Ver planos</a></div>
 </div></div>
 
 <footer><div class="w">QAP Live · Beta · Dúvidas: <a href="mailto:ailtonote07@gmail.com">ailtonote07@gmail.com</a></div></footer>
 
 
+<script>
+/* Botão "Baixar para Windows": procura sozinho o instalador (.exe) da versão mais nova no GitHub.
+   Se não conseguir, o botão continua levando à página da última versão (sempre funciona). */
+(function () {
+  fetch('https://api.github.com/repos/Ailtonote07/qap-hud-releases/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (j) {
+      var a = (j.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+      if (!a) return;
+      ['baixar', 'baixar2'].forEach(function (id) { var e = document.getElementById(id); if (e) e.href = a.browser_download_url; });
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
